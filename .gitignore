@@ -1,0 +1,7 @@
+# Data
+*.parquet
+*.csv
+
+# Copyrighted material (papers, standards, datasheets)
+Research Papers/
+
