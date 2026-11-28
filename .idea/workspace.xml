@@ -4,7 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3a074cb9-0148-4406-84cb-287383e75cf5" name="Changes" comment="" />
+    <list default="true" id="3a074cb9-0148-4406-84cb-287383e75cf5" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Figures/Controller_check.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Figures/Controller_check.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Dataframe_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/IEEE/Dataframe_builder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/Simulation_S_rated_pf_1_LV.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/Simulation_S_rated_pf_1_LV.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Plotting.py" beforeDir="false" afterPath="$PROJECT_DIR$/IEEE/Plotting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PLECS/model_inputs.m" beforeDir="false" afterPath="$PROJECT_DIR$/PLECS/model_inputs.m" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PLECS/three_phase_voltage_source_inverter_controller.plecs" beforeDir="false" afterPath="$PROJECT_DIR$/PLECS/three_phase_voltage_source_inverter_controller.plecs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PLECS/three_phase_voltage_source_inverter_controller.plecs.autosave" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/check_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/check_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/inductor_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/inductor_lifetime.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/life_modelling_run_PQ_sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/life_modelling_run_PQ_sweep.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/life_modelling_run_Q_sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/life_modelling_run_Q_sweep.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/plecs_inputs_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/plecs_inputs_controller.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -17,6 +32,21 @@
       </list>
     </option>
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;AnirudhKatoch&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/AnirudhKatoch/drift2trafo.git&quot;,
+    &quot;accountId&quot;: &quot;6b7ae47b-36f5-4aa5-91f1-722dcbe4cb8c&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -29,10 +59,13 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.Apparent power check.executor": "Run",
+    "Python.Dataframe_builder.executor": "Run",
     "Python.LCL_filter_design.executor": "Run",
     "Python.Make_markdown.executor": "Run",
+    "Python.Plotting.executor": "Run",
     "Python.capacitor_lifetime.executor": "Run",
     "Python.check_controller.executor": "Run",
+    "Python.check_online.executor": "Run",
     "Python.inductor_lifetime.executor": "Run",
     "Python.life_modelling_run.executor": "Run",
     "Python.life_modelling_run_PQ_sweep.executor": "Run",
@@ -45,6 +78,8 @@
     "Python.trial.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "E:/drift2trafo",
     "to.speed.mode.migration.done": "true"

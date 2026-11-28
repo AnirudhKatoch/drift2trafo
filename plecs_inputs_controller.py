@@ -2,17 +2,22 @@
 plecs_inputs_controller.py
 
 All inputs for the PLECS model 'three_phase_voltage_source_inverter_controller'
-(open-loop feedforward + closed-loop P/Q correction at the PCC inside PLECS).
+(online feedforward from the measured PCC voltage + closed-loop P/Q correction at the PCC
+inside PLECS).
   1. PLECS connection and file paths
   2. Simulation and output settings
   3. Outport order (must match the model)
   4. Inputs to the initialisation script (written to model_inputs.m)
   5. Cases to run
 
-The PQ controller (block Controller1) measures P and Q at the PCC (20 kV side),
-integrates the per-unit errors into an angle correction dphi (from P) and an
-amplitude correction dV (from Q), and adds them to the feedforward reference of
-the sine PWM (indirect current control [Dixon88]). One simulation per case.
+The PQ controller (block Controller1) works in three stages (indirect current control [Dixon88]):
+  0 ... t_sync  bridge blocked; the phasor of the PCC voltage (phase a, 20 kV side) is measured
+                over one fundamental period
+  t_sync        a C-Script back-traces the bridge voltage from the measured PCC voltage through
+                the transformer and the LCL filter; amplitude and angle are held, the bridge starts
+  t_on          two integral controllers correct the angle from the P error (dphi) and the
+                amplitude from the Q error (dV) at the PCC
+One simulation per case.
 
 References
   [4]       Siemens, FITformer 4HB6067-4DA05, 1000 kVA, 20 kV/400 V, Dyn5, datasheet
@@ -42,7 +47,7 @@ PORT             = 1080
 # 2. Simulation and output settings
 # =====================================================================
 T_SPAN = 1                 # Simulation length (s); loop switched on at t_on, settled well before 1 s
-DT_OUT = 5e-6                # Output sample step (s), must divide one grid period evenly
+DT_OUT = 0.5e-6              # Output sample step (s), must divide one grid period evenly (40 000 points)
 
 # Check of the setpoint at the PCC (no correction in Python any more; the loop is in PLECS).
 # A case is flagged if the error |S_PCC - S_set| (complex, relative to S_set) exceeds PCC_TOL.
@@ -106,7 +111,8 @@ INIT_INPUTS = {
     # with dP/dphi ~ 6.3 pu/rad and dQ/dV ~ 0.019 pu/V from X = w*(L1+L2+Lk) ~ 25.5 mOhm.
     "Kphi":             3.0,        # Angle gain (rad per pu per s)
     "KV":               1000.0,     # Amplitude gain (V per pu per s)
-    "t_on":             0.15,       # Loop switched on after the start-up transient (s)
+    "t_sync":           0.02,       # Bridge on with the online feedforward, >= one period (s)
+    "t_on":             0.04,       # Loop switched on after the start-up transient (s)
 
     # --- VSI ----------------------------------------------------------
     "Vdc":              800.0,      # DC-link voltage (V); M_rated = 0.816
@@ -143,9 +149,10 @@ INIT_INPUTS = {
     "hyst_band":        0.2,        # Hysteresis band as fraction of current amplitude
 }
 
-Q_sweep_flag  = False
+
+Q_sweep_flag  = True
 PQ_sweep_flag = False
-Single_flag   = True
+Single_flag   = False
 
 # Defaults for the sweeps (changed only in the single case below)
 SAVE_FULL_TIME = False       # False: save the last grid period only; True: save 0 ... T_SPAN
@@ -160,7 +167,7 @@ if Q_sweep_flag == True:
     #    Q > 0: capacitive (Q injected, Q_mode = +1); Q < 0: inductive (Q absorbed, Q_mode = -1).
     #    PF_STEP = 0.1 -> 21 cases.
     # =====================================================================
-    RUN_NAME = "Q_sweep_controller"                               # folder name of this run
+    RUN_NAME = "Q_sweep_controller"                        # folder name of this run
     S_RATED  = INIT_INPUTS["S_rated"]
     PF_STEP  = 0.1                                                # step of the power factor [-]
 
@@ -186,24 +193,24 @@ elif PQ_sweep_flag == True:
     #    S  = S_FRACTIONS x S_rated at the PCC.
     #    pf = PF_VALUES, both capacitive and inductive; pf = 1 (no reactive power) only once per S.
     #    Q > 0: capacitive (Q injected, Q_mode = +1); Q < 0: inductive (Q absorbed, Q_mode = -1).
-    #    4 S values x (2 x 5 + 1) pf values -> 44 cases.
+    #    4 S values x (2 x 10 + 1) pf values -> 84 cases.
     # =====================================================================
-    RUN_NAME = "PQ_sweep_controller"  # folder name of this run
-    S_RATED = INIT_INPUTS["S_rated"]
-    S_FRACTIONS = [0.25, 0.50, 0.75, 1.00]  # S / S_rated at the PCC [-]
-    PF_VALUES = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]  # power factor [-]
+    RUN_NAME    = "PQ_sweep_controller"                      # folder name of this run
+    S_RATED     = INIT_INPUTS["S_rated"]
+    S_FRACTIONS = [0.25, 0.50, 0.75, 1.00]                          # S / S_rated at the PCC [-]
+    PF_VALUES   = [round(0.1 * i, 1) for i in range(11)]            # 0, 0.1, ..., 1.0 [-]
 
     CASES = []
     for s in S_FRACTIONS:
         for pf in PF_VALUES:
             for q_mode, tag in ((1, "cap"), (-1, "ind")):
-                if pf == 1.0 and q_mode == -1:  # pf = 1 only once
+                if pf == 1.0 and q_mode == -1:                      # pf = 1 only once
                     continue
                 name = (f"S_{s:.2f}_pf_{pf:.2f}" if pf == 1.0
                         else f"S_{s:.2f}_pf_{pf:.2f}_{tag}").replace(".", "p")
                 CASES.append({
-                    "name": name,  # e.g. S_0p25_pf_0p40_ind
-                    "inputs": {"S": s * S_RATED,  # apparent power at the PCC [VA]
+                    "name":   name,                                 # e.g. S_0p25_pf_0p40_ind
+                    "inputs": {"S": s * S_RATED,                    # apparent power at the PCC [VA]
                                "pf": pf,
                                "Q_mode": q_mode,
                                "Capacitor_rating": 1.0},

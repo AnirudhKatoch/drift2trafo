@@ -51,7 +51,6 @@ import plecs_inputs_controller as inp
 import capacitor_lifetime as cl
 import inductor_lifetime as il
 
-
 # =====================================================================
 # 1. Inputs
 # =====================================================================

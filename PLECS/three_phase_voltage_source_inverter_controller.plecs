@@ -3,7 +3,7 @@ Plecs {
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
-  TimeSpan      "0.2"
+  TimeSpan      "1"
   Timeout       ""
   Solver        "radau"
   MaxStep       "ts/50"
@@ -36,21 +36,23 @@ Plecs {
 " gui_test = 1 below (back to 0 before running Python).\n% ==================="
 "==================================================\nrun('E:\\drift2trafo\\PLE"
 "CS\\model_inputs.m');\n\n% --- Manual operating point for GUI tests: 1 = use "
-"the values below, 0 = Python runs\ngui_test = 1;\nif gui_test\n    S      = 1"
+"the values below, 0 = Python runs\ngui_test = 0;\nif gui_test\n    S      = 1"
 "e6;    % Apparent power at the PCC (VA)\n    pf     = 1;      % Power factor "
-"magnitude\n    Q_mode = 1;      % +1 capacitive, -1 inductive\nend\n\n% ====="
-"================================================================\n% Input che"
-"cks\n% ====================================================================="
-"\nif S < 0 || S > S_rated\n    error('Apparent power %.0f VA must lie between"
-" 0 and %.0f VA.', S, S_rated);\nend\nif pf < 0 || pf > 1\n    error('Power fa"
-"ctor magnitude must lie between 0 and 1.');\nend\nif Q_mode ~= 1 && Q_mode ~="
-" -1\n    error('Q_mode must be +1 (capacitive) or -1 (inductive).');\nend\nif"
-" ~exist('Kphi', 'var') || ~exist('KV', 'var') || ~exist('t_on', 'var')\n    e"
-"rror('Kphi, KV and t_on missing in model_inputs.m: run plecs_inputs_controlle"
-"r.py once.');\nend\n\n% ====================================================="
-"================\n% Grid\n% ================================================="
-"====================\nVg_rms  = Vg_ll/sqrt(3);     % Grid phase voltage, LV s"
-"ide (Vrms)\nVg_peak = Vg_rms*sqrt(2);    % Grid phase voltage, LV side (Vpk)"
+"magnitude\n    Q_mode = 1;      % +1 capacitive, -1 inductive\n    t_sync = 0"
+".02;   % Bridge switched on after two fundamental periods (s)\n    t_on   = 0"
+".04;   % Controllers switched on after the start-up transient (s)\nend\n% ==="
+"==================================================================\n% Input c"
+"hecks\n% ===================================================================="
+"=\nif S < 0 || S > S_rated\n    error('Apparent power %.0f VA must lie betwee"
+"n 0 and %.0f VA.', S, S_rated);\nend\nif pf < 0 || pf > 1\n    error('Power f"
+"actor magnitude must lie between 0 and 1.');\nend\nif Q_mode ~= 1 && Q_mode ~"
+"= -1\n    error('Q_mode must be +1 (capacitive) or -1 (inductive).');\nend\ni"
+"f ~exist('Kphi', 'var') || ~exist('KV', 'var') || ~exist('t_on', 'var')\n    "
+"error('Kphi, KV and t_on missing in model_inputs.m: run plecs_inputs_controll"
+"er.py once.');\nend\n\n% ===================================================="
+"=================\n% Grid\n% ================================================"
+"=====================\nVg_rms  = Vg_ll/sqrt(3);     % Grid phase voltage, LV "
+"side (Vrms)\nVg_peak = Vg_rms*sqrt(2);    % Grid phase voltage, LV side (Vpk)"
 "\nw       = 2*pi*fac;          % Grid angular frequency (rad/s)\n\n% ========"
 "=============================================================\n% Operating po"
 "int at the PCC (generator convention, S = P + jQ delivered to grid)\n%   Q_mo"
@@ -292,7 +294,7 @@ Plecs {
   Schematic {
     Location      [1920, 23; 3840, 989]
     ZoomFactor    1.47525
-    SliderPosition [0, 518]
+    SliderPosition [0, 431]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -4847,7 +4849,7 @@ Plecs {
       Type          Subsystem
       Name          "Controller1"
       Show          on
-      Position      [965, 730]
+      Position      [635, 635]
       Direction     up
       Flipped       off
       LabelPosition none
@@ -4895,9 +4897,9 @@ Plecs {
         Direction     right
       }
       Schematic {
-        Location      [1920, 23; 3840, 989]
+        Location      [0, 23; 1920, 989]
         ZoomFactor    1.49863
-        SliderPosition [0, 0]
+        SliderPosition [0, 207]
         ShowBrowser   off
         BrowserWidth  100
         Component {
@@ -5744,7 +5746,7 @@ Plecs {
           Type          Clock
           Name          "Clock"
           Show          on
-          Position      [165, 385]
+          Position      [80, 505]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -5753,7 +5755,7 @@ Plecs {
           Type          Gain
           Name          "Gain7"
           Show          off
-          Position      [220, 385]
+          Position      [135, 505]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -5787,14 +5789,14 @@ Plecs {
           Type          Constant
           Name          "phase_sine"
           Show          off
-          Position      [135, 440]
+          Position      [60, 555]
           Direction     right
           Flipped       off
           LabelPosition south
-          Frame         [-40, -10; 40, 10]
+          Frame         [-50, -10; 50, 10]
           Parameter {
             Variable      "Value"
-            Value         "phase_sine"
+            Value         "phase_balanced"
             Show          off
           }
           Parameter {
@@ -5807,7 +5809,7 @@ Plecs {
           Type          From
           Name          "From28"
           Show          off
-          Position      [175, 490]
+          Position      [50, 585]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -5842,7 +5844,7 @@ Plecs {
           Type          Sum
           Name          "Sum5"
           Show          off
-          Position      [295, 440]
+          Position      [210, 560]
           Direction     up
           Flipped       off
           LabelPosition south
@@ -5853,7 +5855,7 @@ Plecs {
           }
           Parameter {
             Variable      "Inputs"
-            Value         "+++"
+            Value         "++++"
             Show          off
           }
           Parameter {
@@ -5871,7 +5873,7 @@ Plecs {
           Type          Trigonometry
           Name          "Trigonometric\nFunction"
           Show          off
-          Position      [375, 440]
+          Position      [290, 560]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -5883,26 +5885,6 @@ Plecs {
           Parameter {
             Variable      "Unit"
             Value         "1"
-            Show          off
-          }
-        }
-        Component {
-          Type          Constant
-          Name          "phase_sine1"
-          Show          off
-          Position      [275, 515]
-          Direction     right
-          Flipped       off
-          LabelPosition south
-          Frame         [-20, -10; 20, 10]
-          Parameter {
-            Variable      "Value"
-            Value         "Vref"
-            Show          off
-          }
-          Parameter {
-            Variable      "DataType"
-            Value         "10"
             Show          off
           }
         }
@@ -5945,7 +5927,7 @@ Plecs {
           Type          Sum
           Name          "Sum6"
           Show          off
-          Position      [340, 525]
+          Position      [255, 645]
           Direction     up
           Flipped       off
           LabelPosition south
@@ -5974,7 +5956,7 @@ Plecs {
           Type          From
           Name          "From29"
           Show          off
-          Position      [275, 540]
+          Position      [190, 660]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -6009,7 +5991,7 @@ Plecs {
           Type          Product
           Name          "Product2"
           Show          off
-          Position      [465, 480]
+          Position      [380, 600]
           Direction     up
           Flipped       off
           LabelPosition south
@@ -6038,7 +6020,7 @@ Plecs {
           Type          Output
           Name          "Sw"
           Show          on
-          Position      [765, 495]
+          Position      [785, 615]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -6057,7 +6039,7 @@ Plecs {
           Type          Input
           Name          "Vdc"
           Show          on
-          Position      [425, 550]
+          Position      [340, 670]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -6077,7 +6059,7 @@ Plecs {
           SrcComponent  "Components/Control/Modulators/Symmetrical PWM"
           Name          " PWM"
           Show          on
-          Position      [600, 495]
+          Position      [515, 615]
           Direction     up
           Flipped       off
           LabelPosition south
@@ -6122,7 +6104,7 @@ Plecs {
           Type          Product
           Name          "Divide"
           Show          off
-          Position      [540, 495]
+          Position      [455, 615]
           Direction     up
           Flipped       off
           LabelPosition south
@@ -6151,7 +6133,7 @@ Plecs {
           Type          Gain
           Name          "Gain"
           Show          off
-          Position      [485, 550]
+          Position      [400, 670]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -6220,7 +6202,7 @@ Plecs {
           Type          Subsystem
           Name          "Sub"
           Show          off
-          Position      [680, 495]
+          Position      [625, 615]
           Direction     up
           Flipped       off
           LabelPosition none
@@ -6589,7 +6571,7 @@ Plecs {
           Type          Output
           Name          "m_a"
           Show          on
-          Position      [635, 550]
+          Position      [550, 670]
           Direction     right
           Flipped       off
           LabelPosition south
@@ -6601,6 +6583,728 @@ Plecs {
           Parameter {
             Variable      "Width"
             Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalSelector
+          Name          "Selector"
+          Show          off
+          Position      [315, 440]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "InputWidth"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "OutputIndices"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          From
+          Name          "From30"
+          Show          off
+          Position      [275, 440]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Tag"
+            Value         "vg_abc_HV"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "CustomMessage"
+            Value         ""
+            Show          off
+            Evaluate      on
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Trigonometry
+          Name          "Trigonometric\nFunction1"
+          Show          off
+          Position      [315, 400]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Operator"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Unit"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Trigonometry
+          Name          "Trigonometric\nFunction2"
+          Show          off
+          Position      [315, 485]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Operator"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Unit"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Product
+          Name          "Product3"
+          Show          off
+          Position      [425, 415]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "**"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataTypeOverflowMode"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Product
+          Name          "Product4"
+          Show          off
+          Position      [425, 470]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "**"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataTypeOverflowMode"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          PeriodicAverage
+          Name          "Periodic Average2"
+          Show          off
+          Position      [495, 415]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "T_average"
+            Value         "1/fac"
+            Show          off
+          }
+        }
+        Component {
+          Type          PeriodicAverage
+          Name          "Periodic Average3"
+          Show          off
+          Position      [495, 470]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "T_average"
+            Value         "1/fac"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain8"
+          Show          off
+          Position      [560, 415]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "-2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "OutputDataType"
+            Value         "11"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataTypeOverflowMode"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "GainDataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          Gain
+          Name          "Gain9"
+          Show          off
+          Position      [560, 470]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "K"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "Multiplication"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "OutputDataType"
+            Value         "11"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataTypeOverflowMode"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "GainDataType"
+            Value         "11"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalMux
+          Name          "Mux"
+          Show          off
+          Position      [625, 445]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Frame         [-2, -25; 7, 25]
+          Parameter {
+            Variable      "Width"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          CScript
+          Name          "C-Script"
+          Show          off
+          Position      [695, 445]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "DialogGeometry"
+            Value         "[2643 31 1033 1000]"
+            Show          off
+          }
+          Parameter {
+            Variable      "NumInputs"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "NumOutputs"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "NumContStates"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "NumDiscStates"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "NumZCSignals"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "DirectFeedthrough"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Ts"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "TerminalBasedSampleTimes"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Parameters"
+            Value         "Pr, Qr, Vlv, Vmv, lag, w, Rk, Lk, Rm, Lm, R1, L1, R"
+"2, L2, R3, C, use_trafo"
+            Show          off
+          }
+          Parameter {
+            Variable      "LangStandard"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "GnuExtensions"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "RuntimeCheck"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "Declarations"
+            Value         "#include <math.h>\n"
+"#define PI 3.14159265358979323846\n"
+"#define P(i) ParamRealData(i, 0)\n"
+"\n"
+"typedef struct { double re, im; } cpx;\n"
+"static cpx cx(double re, double im)  { cpx z = {re, im}; return z; }\n"
+"static cpx cadd(cpx a, cpx b) { return cx(a.re + b.re, a.im + b.im); }\n"
+"static cpx cmul(cpx a, cpx b) { return cx(a.re*b.re - a.im*b.im, a.re*b.im + "
+"a.im*b.re); }\n"
+"static cpx cdiv(cpx a, cpx b) { double d = b.re*b.re + b.im*b.im;\n"
+"                                return cx((a.re*b.re + a.im*b.im)/d, (a.im*b."
+"re - a.re*b.im)/d); }"
+            Show          off
+          }
+          Parameter {
+            Variable      "StartFcn"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "OutputFcn"
+            Value         "/* Parameters (same names as in the init script) */"
+"\n"
+"double Pr = P(0),  Qr = P(1),  Vlv = P(2), Vmv = P(3), lag = P(4), w = P(5);"
+"\n"
+"double Rk = P(6),  Lk = P(7),  Rm  = P(8), Lm  = P(9);\n"
+"double R1 = P(10), L1 = P(11), R2  = P(12), L2 = P(13), R3 = P(14), C = P(15)"
+";\n"
+"int use_trafo = (int)P(16);\n"
+"\n"
+"/* 1. Measured HV phasor of phase a (peak, cos-based) -> amplitude and sine a"
+"ngle */\n"
+"double re = InputSignal(0, 0), im = InputSignal(0, 1);\n"
+"double A_hv   = sqrt(re*re + im*im);\n"
+"double ang_hv = atan2(im, re) + PI/2;\n"
+"\n"
+"/* 2. Grid voltage referred to the LV side (rms) and its angle */\n"
+"double Vg = use_trafo ? A_hv/sqrt(2.0)*Vlv/Vmv : A_hv/sqrt(2.0);\n"
+"double dg = use_trafo ? ang_hv - lag*PI/180.0 : ang_hv;\n"
+"\n"
+"if (Vg < 1.0) {                                  /* first period: average not"
+" valid yet */\n"
+"    OutputSignal(0, 0) = 0.0;\n"
+"    OutputSignal(0, 1) = 0.0;\n"
+"} else {\n"
+"    /* 3. Back-trace in the frame of the LV grid voltage (grid at 0 deg), as "
+"the init script */\n"
+"    cpx Ig = cx(Pr/(3.0*Vg), -Qr/(3.0*Vg));      /* PCC current, rms */\n"
+"    cpx Ilv, Vlv_ph;\n"
+"    if (use_trafo) {\n"
+"        cpx Zk2  = cx(Rk/2.0, w*Lk/2.0);\n"
+"        cpx Zm   = cdiv(cx(1.0, 0.0), cadd(cx(1.0/Rm, 0.0), cdiv(cx(1.0, 0.0)"
+", cx(0.0, w*Lm))));\n"
+"        cpx Vmid = cadd(cx(Vg, 0.0), cmul(Zk2, Ig));\n"
+"        Ilv      = cadd(Ig, cdiv(Vmid, Zm));\n"
+"        Vlv_ph   = cadd(Vmid, cmul(Zk2, Ilv));\n"
+"    } else {\n"
+"        Ilv    = Ig;\n"
+"        Vlv_ph = cx(Vg, 0.0);\n"
+"    }\n"
+"    cpx Vnode = cadd(Vlv_ph, cmul(cx(R2, w*L2), Ilv));\n"
+"    cpx Ic    = cdiv(Vnode, cx(R3, -1.0/(w*C)));\n"
+"    cpx I1    = cadd(Ilv, Ic);\n"
+"    cpx Vinv  = cadd(Vnode, cmul(cx(R1, w*L1), I1));\n"
+"\n"
+"    /* 4. Outputs: peak amplitude and sine angle of phase a (incl. grid angle"
+") */\n"
+"    OutputSignal(0, 0) = sqrt(2.0)*sqrt(Vinv.re*Vinv.re + Vinv.im*Vinv.im);\n"
+"    OutputSignal(0, 1) = atan2(Vinv.im, Vinv.re) + dg;\n"
+"}"
+            Show          off
+          }
+          Parameter {
+            Variable      "UpdateFcn"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "DerivativeFcn"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "TerminateFcn"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "StoreCustomStateFcn"
+            Value         ""
+            Show          off
+          }
+          Parameter {
+            Variable      "RestoreCustomStateFcn"
+            Value         ""
+            Show          off
+          }
+        }
+        Component {
+          Type          ZeroOrderHold
+          Name          "Zero-Order\nHold"
+          Show          off
+          Position      [770, 445]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Ts"
+            Value         "[10, t_sync]"
+            Show          off
+          }
+        }
+        Component {
+          Type          Display
+          Name          "Display"
+          Show          on
+          Position      [875, 365]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Frame         [-56, -21; 56, 21]
+          Parameter {
+            Variable      "Notation"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Precision"
+            Value         "4"
+            Show          off
+          }
+        }
+        Component {
+          Type          SignalDemux
+          Name          "Demux"
+          Show          off
+          Position      [865, 505]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Frame         [-7, -25; 2, 25]
+          Parameter {
+            Variable      "Width"
+            Value         "2"
+            Show          off
+          }
+        }
+        Component {
+          Type          Goto
+          Name          "Goto1"
+          Show          off
+          Position      [910, 485]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Tag"
+            Value         "Vref_held"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "CustomMessage"
+            Value         ""
+            Show          off
+            Evaluate      on
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Goto
+          Name          "Goto2"
+          Show          off
+          Position      [910, 525]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Tag"
+            Value         "angle_held"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "2"
+            Show          off
+          }
+          Parameter {
+            Variable      "CustomMessage"
+            Value         ""
+            Show          off
+            Evaluate      on
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          From
+          Name          "From31"
+          Show          off
+          Position      [190, 635]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Tag"
+            Value         "Vref_held"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "CustomMessage"
+            Value         ""
+            Show          off
+            Evaluate      on
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          From
+          Name          "From32"
+          Show          off
+          Position      [80, 620]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Tag"
+            Value         "angle_held"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "CustomMessage"
+            Value         ""
+            Show          off
+            Evaluate      on
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Product
+          Name          "Product5"
+          Show          off
+          Position      [705, 620]
+          Direction     up
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "IconShape"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "Inputs"
+            Value         "**"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "11"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataTypeOverflowMode"
+            Value         "1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Step
+          Name          "Step2"
+          Show          off
+          Position      [625, 670]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Time"
+            Value         "t_sync"
+            Show          off
+          }
+          Parameter {
+            Variable      "Before"
+            Value         "0"
+            Show          off
+          }
+          Parameter {
+            Variable      "After"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "DataType"
+            Value         "10"
+            Show          off
+          }
+        }
+        Component {
+          Type          From
+          Name          "From33"
+          Show          off
+          Position      [200, 1060]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "Tag"
+            Value         "dV"
+            Show          off
+          }
+          Parameter {
+            Variable      "Visibility"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "NoMatchingCounterpartAction"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "CustomMessage"
+            Value         ""
+            Show          off
+            Evaluate      on
+          }
+          Parameter {
+            Variable      "HighlightLevel"
+            Value         "0"
             Show          off
           }
         }
@@ -6731,14 +7435,6 @@ Plecs {
         }
         Connection {
           Type          Signal
-          SrcComponent  "Gain7"
-          SrcTerminal   2
-          Points        [255, 385; 255, 430]
-          DstComponent  "Sum5"
-          DstTerminal   2
-        }
-        Connection {
-          Type          Signal
           SrcComponent  "phase_sine"
           SrcTerminal   1
           DstComponent  "Sum5"
@@ -6748,7 +7444,7 @@ Plecs {
           Type          Signal
           SrcComponent  "From28"
           SrcTerminal   1
-          Points        [225, 490; 225, 450]
+          Points        [140, 585; 140, 565]
           DstComponent  "Sum5"
           DstTerminal   4
         }
@@ -6761,17 +7457,9 @@ Plecs {
         }
         Connection {
           Type          Signal
-          SrcComponent  "phase_sine1"
-          SrcTerminal   1
-          Points        [305, 515; 305, 520]
-          DstComponent  "Sum6"
-          DstTerminal   2
-        }
-        Connection {
-          Type          Signal
           SrcComponent  "From29"
           SrcTerminal   1
-          Points        [300, 540; 300, 530]
+          Points        [215, 660; 215, 650]
           DstComponent  "Sum6"
           DstTerminal   3
         }
@@ -6779,7 +7467,7 @@ Plecs {
           Type          Signal
           SrcComponent  "Trigonometric\nFunction"
           SrcTerminal   2
-          Points        [415, 440; 415, 475]
+          Points        [330, 560; 330, 595]
           DstComponent  "Product2"
           DstTerminal   2
         }
@@ -6787,7 +7475,7 @@ Plecs {
           Type          Signal
           SrcComponent  "Sum6"
           SrcTerminal   1
-          Points        [400, 525; 400, 485]
+          Points        [315, 645; 315, 605]
           DstComponent  "Product2"
           DstTerminal   3
         }
@@ -6802,7 +7490,7 @@ Plecs {
           Type          Signal
           SrcComponent  "Gain"
           SrcTerminal   2
-          Points        [510, 550]
+          Points        [425, 670]
           DstComponent  "Divide"
           DstTerminal   3
         }
@@ -6810,7 +7498,7 @@ Plecs {
           Type          Signal
           SrcComponent  "Product2"
           SrcTerminal   1
-          Points        [500, 480; 500, 490]
+          Points        [415, 600; 415, 610]
           DstComponent  "Divide"
           DstTerminal   2
         }
@@ -6820,13 +7508,6 @@ Plecs {
           SrcTerminal   1
           DstComponent  "Sub"
           DstTerminal   2
-        }
-        Connection {
-          Type          Signal
-          SrcComponent  "Sub"
-          SrcTerminal   1
-          DstComponent  "Sw"
-          DstTerminal   1
         }
         Connection {
           Type          Signal
@@ -6847,13 +7528,13 @@ Plecs {
           Type          Signal
           SrcComponent  "Divide"
           SrcTerminal   1
-          Points        [560, 495]
+          Points        [475, 615]
           Branch {
             DstComponent  " PWM"
             DstTerminal   2
           }
           Branch {
-            Points        [560, 550]
+            Points        [475, 670]
             DstComponent  "m_a"
             DstTerminal   1
           }
@@ -6932,13 +7613,202 @@ Plecs {
             DstTerminal   1
           }
         }
+        Connection {
+          Type          Signal
+          SrcComponent  "From30"
+          SrcTerminal   1
+          DstComponent  "Selector"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain7"
+          SrcTerminal   2
+          Points        [165, 505]
+          Branch {
+            Points        [170, 505; 170, 545]
+            DstComponent  "Sum5"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [165, 485]
+            Branch {
+              Points        [165, 400]
+              DstComponent  "Trigonometric\nFunction1"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "Trigonometric\nFunction2"
+              DstTerminal   1
+            }
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Trigonometric\nFunction2"
+          SrcTerminal   2
+          Points        [365, 485; 365, 475]
+          DstComponent  "Product4"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Trigonometric\nFunction1"
+          SrcTerminal   2
+          Points        [365, 400; 365, 410]
+          DstComponent  "Product3"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Selector"
+          SrcTerminal   2
+          Points        [365, 440]
+          Branch {
+            Points        [365, 420]
+            DstComponent  "Product3"
+            DstTerminal   3
+          }
+          Branch {
+            Points        [365, 465]
+            DstComponent  "Product4"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Product3"
+          SrcTerminal   1
+          DstComponent  "Periodic Average2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Product4"
+          SrcTerminal   1
+          DstComponent  "Periodic Average3"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Periodic Average2"
+          SrcTerminal   1
+          DstComponent  "Gain8"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Periodic Average3"
+          SrcTerminal   1
+          DstComponent  "Gain9"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Mux"
+          SrcTerminal   1
+          DstComponent  "C-Script"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain8"
+          SrcTerminal   2
+          Points        [595, 415; 595, 465]
+          DstComponent  "Mux"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Gain9"
+          SrcTerminal   2
+          Points        [590, 470; 590, 425]
+          DstComponent  "Mux"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "C-Script"
+          SrcTerminal   2
+          DstComponent  "Zero-Order\nHold"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Zero-Order\nHold"
+          SrcTerminal   2
+          Points        [800, 445]
+          Branch {
+            Points        [800, 365]
+            DstComponent  "Display"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [800, 505]
+            DstComponent  "Demux"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Demux"
+          SrcTerminal   2
+          DstComponent  "Goto1"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Demux"
+          SrcTerminal   3
+          DstComponent  "Goto2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "From31"
+          SrcTerminal   1
+          Points        [220, 635; 220, 640]
+          DstComponent  "Sum6"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "From32"
+          SrcTerminal   1
+          Points        [145, 620; 145, 575]
+          DstComponent  "Sum5"
+          DstTerminal   5
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Step2"
+          SrcTerminal   1
+          Points        [660, 670; 660, 625]
+          DstComponent  "Product5"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Sub"
+          SrcTerminal   1
+          DstComponent  "Product5"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Product5"
+          SrcTerminal   1
+          Points        [740, 620; 740, 615]
+          DstComponent  "Sw"
+          DstTerminal   1
+        }
       }
     }
     Component {
       Type          From
       Name          "From24"
       Show          off
-      Position      [850, 700]
+      Position      [520, 605]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -6973,7 +7843,7 @@ Plecs {
       Type          From
       Name          "From26"
       Show          off
-      Position      [850, 730]
+      Position      [520, 635]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7008,7 +7878,7 @@ Plecs {
       Type          Goto
       Name          "Goto4"
       Show          off
-      Position      [1080, 765]
+      Position      [750, 670]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7043,7 +7913,7 @@ Plecs {
       Type          From
       Name          "From27"
       Show          off
-      Position      [850, 765]
+      Position      [520, 670]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7078,7 +7948,7 @@ Plecs {
       Type          Goto
       Name          "Goto25"
       Show          off
-      Position      [1080, 720]
+      Position      [750, 625]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7113,7 +7983,7 @@ Plecs {
       Type          Goto
       Name          "Goto26"
       Show          off
-      Position      [1080, 745]
+      Position      [750, 650]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7148,7 +8018,7 @@ Plecs {
       Type          Goto
       Name          "Goto27"
       Show          off
-      Position      [1080, 700]
+      Position      [750, 605]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7364,16 +8234,16 @@ Plecs {
       Type          Scope
       Name          "Scope1"
       Show          off
-      Position      [1180, 795]
+      Position      [760, 700]
       Direction     up
       Flipped       off
       LabelPosition south
       Frame         [-15, -15; 15, 15]
-      Location      [2261, 325; 2828, 954]
+      Location      [1353, 325; 1920, 963]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAADAA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGIA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABiAP///wAAAAMAAAI3AAAAhPw"
-"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAAAjcAAABEAP///wAAAjcAAAHMAAAA"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAAAjcAAABEAP///wAAAjcAAAHVAAAA"
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
@@ -7427,7 +8297,7 @@ Plecs {
       Flipped       off
       LabelPosition south
       Frame         [-15, -15; 15, 15]
-      Location      [2122, 69; 2636, 1109]
+      Location      [1406, 40; 1920, 1080]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAC0AAABuPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAFgA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGIA////+wAAAAwAVAByAGEAYwBlAHMAAAAAHAAAAbgAAABiAP///wAAAAMAAAICAAAAxvw"
@@ -7798,7 +8668,7 @@ Plecs {
       Type          Output
       Name          "Out24"
       Show          off
-      Position      [445, 760]
+      Position      [440, 755]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7817,7 +8687,7 @@ Plecs {
       Type          Output
       Name          "Out25"
       Show          off
-      Position      [445, 815]
+      Position      [440, 810]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7836,7 +8706,7 @@ Plecs {
       Type          From
       Name          "From35"
       Show          off
-      Position      [350, 760]
+      Position      [345, 755]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7871,7 +8741,7 @@ Plecs {
       Type          From
       Name          "From36"
       Show          off
-      Position      [350, 815]
+      Position      [345, 810]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7906,7 +8776,7 @@ Plecs {
       Type          SignalSelector
       Name          "vg_LV_b"
       Show          on
-      Position      [390, 760]
+      Position      [385, 755]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7925,7 +8795,7 @@ Plecs {
       Type          SignalSelector
       Name          "ig_LV_b"
       Show          on
-      Position      [390, 815]
+      Position      [385, 810]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7944,7 +8814,7 @@ Plecs {
       Type          Output
       Name          "Out26"
       Show          off
-      Position      [445, 870]
+      Position      [440, 865]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7963,7 +8833,7 @@ Plecs {
       Type          Output
       Name          "Out27"
       Show          off
-      Position      [445, 925]
+      Position      [440, 920]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -7982,7 +8852,7 @@ Plecs {
       Type          From
       Name          "From37"
       Show          off
-      Position      [350, 870]
+      Position      [345, 865]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -8017,7 +8887,7 @@ Plecs {
       Type          From
       Name          "From38"
       Show          off
-      Position      [350, 925]
+      Position      [345, 920]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -8052,7 +8922,7 @@ Plecs {
       Type          SignalSelector
       Name          "vg_LV_c"
       Show          on
-      Position      [390, 870]
+      Position      [385, 865]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -8071,7 +8941,7 @@ Plecs {
       Type          SignalSelector
       Name          "ig_LV_c"
       Show          on
-      Position      [390, 925]
+      Position      [385, 920]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -9257,13 +10127,13 @@ Plecs {
       Type          Signal
       SrcComponent  "Controller1"
       SrcTerminal   3
-      Points        [1055, 765]
+      Points        [725, 670]
       Branch {
         DstComponent  "Goto4"
         DstTerminal   1
       }
       Branch {
-        Points        [1055, 795]
+        Points        [725, 700]
         DstComponent  "Scope1"
         DstTerminal   1
       }

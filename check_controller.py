@@ -45,7 +45,7 @@ import plecs_inputs_controller as inp
 # =====================================================================
 DATAFRAME_DIR = inp.DATAFRAME_DIR       # E:\drift2trafo\Dataframes
 FIGURE_DIR    = r"E:\drift2trafo\Figures"
-RUN_FOLDER    = "PQ_sweep_controller_27.11.2026_10.22.32"
+RUN_FOLDER    = "PQ_sweep_controller_27.11.2026_19.47.13"
                                         # e.g. "Q_sweep_controller_26.11.2026_18.40.56"
 REFERENCE_RUN = None                    # e.g. "Q_sweep_26.11.2026_14.02.11"; None = no comparison
 PCC_TOL       = inp.PCC_TOL             # 5e-4 = 0.05 %
@@ -380,14 +380,14 @@ def plot_heatmap(check, run_folder, column, cbar_label, log_scale, fmt,
                  ylabel_pad=2.5,  # gap between y label and tick labels (points)
                  xlabel_pad=2.5,  # gap between x label and tick labels (points)
                  xlim="ends",  # "ends" = from pf 0 inductive to pf 0 capacitive; None = full cells; or (x0, x1)
-                 ylim=(0.0, 1.0),  # y range in S / S_rated; None = only the simulated range
+                 ylim=(0.25, 1.0),  # y range in S / S_rated; None = only the simulated range
                  yticks=(0, 0.25, 0.5, 0.75, 1.0),  # y tick positions; None = the simulated S values
                  extend_to_zero=True,  # repeat the lowest simulated S row down to S = 0 (extrapolation)
                  # --- cell borders ---
                  grid_color="white",
                  grid_width=1.0,
                  # --- inductive / capacitive labels below the x axis ---
-                 side_labels=("inductive", "capacitive"),  # None or () = no labels
+                 side_labels=("Inductive", "Capacitive"),  # None or () = no labels
                  side_y=None,  # None = same height as the x label; number = axes units (< 0 = below)
                  side_size=FONT_SIZE,
                  side_style="normal",  # "normal" or "italic"
