@@ -52,15 +52,8 @@ import inductor_lifetime as il
 DATAFRAME_DIR = r"E:\drift2trafo\Dataframes"
 FIGURE_DIR    = r"E:\drift2trafo\Figures\Q_sweep"
 
-RUN_FOLDERS = [                          # <-- folder names in DATAFRAME_DIR (missing folders are skipped)
-    "Q_sweep_controller_27.11.2026_17.18.45",   # <-- reactive-power sweep with the PQ controller, C = 1.0
-    # "Q_sweep_26.11.2026_12.00.21",            # earlier sweep, Python-iterated open loop
-    #"C_sweep_21.11.2026_13.35.02",       # C sweep with the L1/L2 outports
-    # "fs_sweep_20.11.2026_16.34.13",
-    # "mod_sweep_20.11.2026_17.03.03",
-    # "pf_sweep_20.11.2026_16.47.32",
-    # "S_sweep_20.11.2026_16.40.10",
-    # "Vdc_sweep_20.11.2026_16.43.28",
+RUN_FOLDERS = [
+    "Q_sweep_controller_28.11.2026_09.01.37",   # Q sweep with the PQ controller, DT_OUT = 0.5 us
 ]
 
 C_COL  = "Capacitor_rating"              # drift axis

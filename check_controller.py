@@ -377,6 +377,7 @@ def plot_heatmap(check, run_folder, column, cbar_label, log_scale, fmt,
                  label_size=FONT_SIZE,  # axis label font size
                  tick_size=FONT_SIZE,  # tick label font size
                  xtick_rotation=0,
+                 xtick_step=2,  # label every n-th power factor (1 = all)
                  ylabel_pad=2.5,  # gap between y label and tick labels (points)
                  xlabel_pad=2.5,  # gap between x label and tick labels (points)
                  xlim="ends",  # "ends" = from pf 0 inductive to pf 0 capacitive; None = full cells; or (x0, x1)
@@ -429,8 +430,8 @@ def plot_heatmap(check, run_folder, column, cbar_label, log_scale, fmt,
     im = ax.imshow(data, cmap=cmap, norm=norm, origin="lower", aspect=aspect,
                    interpolation=interpolation, extent=extent)
 
-    ax.set_xticks(range(n))
-    ax.set_xticklabels(labels, fontsize=tick_size, rotation=xtick_rotation)
+    ax.set_xticks(range(0, n, xtick_step))
+    ax.set_xticklabels(labels[::xtick_step], fontsize=tick_size, rotation=xtick_rotation)
     if xlim == "ends":
         ax.set_xlim(0, n - 1)
     elif xlim is not None:
@@ -487,6 +488,14 @@ def plot_heatmap(check, run_folder, column, cbar_label, log_scale, fmt,
     if save_figure:
         save(fig, file_name)
     return fig
+
+
+
+
+
+
+
+
 
 
 
