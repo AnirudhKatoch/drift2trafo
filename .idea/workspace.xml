@@ -5,48 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a074cb9-0148-4406-84cb-287383e75cf5" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/drift2trafo.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/drift2trafo.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Figures/Controller_check.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Figures/Controller_check.pdf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Dataframe_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/IEEE/Dataframe_builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/1_V_RMS_total_harmonics.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/1a_V_RMS_total_harmonics.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/1b_V_RMS_total_fundamental.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/10_Hot_spot.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/11_Life.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/12_Reliability_B10.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/13_Heatmap_normalised.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/13_Heatmap_normalised.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/13_Reliability_B10_normalised.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/14_THD.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/1_V_RMS_total.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/1a_V_RMS_total_harmonics.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/2_V_RMS_fundamental.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/3_V_RMS_harmonics.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/4_V_peak.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/5_I_RMS_total.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/6_I_RMS_fundamental.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/7_I_RMS_harmonics.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/8_I_peak.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/9_Losses.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Plotting.py" beforeDir="false" afterPath="$PROJECT_DIR$/IEEE/Plotting.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Make_markdown.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/PLECS/model_inputs.m" beforeDir="false" afterPath="$PROJECT_DIR$/PLECS/model_inputs.m" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Spec Sheet/Transformer datasheet.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/capacitor_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/capacitor_lifetime.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/check_controller.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/check_online.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/inductor_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/inductor_lifetime.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/life_modelling_run_PQ_sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/life_modelling_run_PQ_sweep.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/life_modelling_run_Q_sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/life_modelling_run_Q_sweep.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/plecs_inputs_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/plecs_inputs_controller.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/push.bat" beforeDir="false" afterPath="$PROJECT_DIR$/push.bat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/z/Apparent power check.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/Apparent power check.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/z/Sanity_Checks.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/Sanity_Checks.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/z/plecs_inputs.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/plecs_inputs.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/z/transformer_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/transformer_lifetime.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -204,6 +163,7 @@
       <workItem from="1796291146265" duration="8496000" />
       <workItem from="1796384656262" duration="1407000" />
       <workItem from="1796635712835" duration="308000" />
+      <workItem from="1796636091803" duration="12000" />
     </task>
     <servers />
   </component>

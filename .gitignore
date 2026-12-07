@@ -4,8 +4,15 @@
 
 # Copyrighted material (papers, standards, datasheets)
 Research Papers/
+Spec Sheet/
 
-
+# Python
+__pycache__/
+*.pyc
 .venv/
 
+# Editor
+.idea/
+
+# Scratch
 z/
