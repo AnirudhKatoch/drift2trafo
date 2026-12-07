@@ -2,7 +2,7 @@ import os
 import numpy as np
 import pandas as pd
 
-def sanity_check(run_folder, base_dir=r"E:\drift2trafo\Dataframes", n_top=10):
+def sanity_check(run_folder, base_dir=r"D:\drift2trafo\Dataframes", n_top=10):
     """Print the content of one run folder for a manual sanity check.
 
     run_folder : name of the folder, e.g. "20.11.2026_13.55.18"

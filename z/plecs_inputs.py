@@ -20,11 +20,11 @@ References
 # =====================================================================
 # 1. PLECS connection and file paths
 # =====================================================================
-MODEL_DIR        = r"E:\drift2trafo\PLECS"
+MODEL_DIR        = r"D:\drift2trafo\PLECS"
 MODEL_NAME       = "three_phase_voltage_source_inverter"
-INIT_INPUTS_FILE = r"E:\drift2trafo\PLECS\model_inputs.m"   # read by the init script
-RESULT_DIR       = r"E:\drift2trafo\results"
-DATAFRAME_DIR    = r"E:\drift2trafo\Dataframes"
+INIT_INPUTS_FILE = r"D:\drift2trafo\PLECS\model_inputs.m"   # read by the init script
+RESULT_DIR       = r"D:\drift2trafo\results"
+DATAFRAME_DIR    = r"D:\drift2trafo\Dataframes"
 PORT             = 1080
 
 # =====================================================================

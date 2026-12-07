@@ -5,3 +5,7 @@
 # Copyrighted material (papers, standards, datasheets)
 Research Papers/
 
+
+.venv/
+
+z/

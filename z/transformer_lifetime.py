@@ -36,7 +36,7 @@ import plecs_inputs as inp      # only for the names of the model inputs
 # =====================================================================
 
 # --- PLECS results ----------------------------------------------------
-DATAFRAME_DIR = r"E:\drift2trafo\Dataframes"
+DATAFRAME_DIR = r"D:\drift2trafo\Dataframes"
 RUN_FOLDER    = "fs_sweep_20.11.2026_XX.XX.XX"   # <-- used only when this file is run directly
 CASES         = None                    # None = every case in the run; or a list of case names
 SIGNAL        = "ig_LV_a"               # current entering the LV winding (star: line = winding current)

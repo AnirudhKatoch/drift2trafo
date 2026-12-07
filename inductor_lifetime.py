@@ -70,7 +70,7 @@ import plecs_inputs_controller as inp      # only for the names of the model inp
 # =====================================================================
 
 # --- PLECS results ----------------------------------------------------
-DATAFRAME_DIR = r"E:\drift2trafo\Dataframes"
+DATAFRAME_DIR = r"D:\drift2trafo\Dataframes"
 RUN_FOLDER    = "Q_sweep_21.11.2026_13.40.10"   # used only when this file is run directly
 CASES         = None                    # None = every case in the run; or a list of case names
 SIGNALS       = {"L1": "iL1_a",         # current through L1, phase A
@@ -86,7 +86,7 @@ TIME_COLUMNS  = ("time", "Time", "t")   # used if present; otherwise uniform sam
 # the rated hot-spot rise (IEC 60076-6 9.4.2: the filter reactor is rated for a spectrum).
 # One fixed rated point for every run that life_modelling_run.py evaluates, so the
 # inductors are the same physical design in the Q sweep, the C sweep and later the P-Q sweep.
-RATED_RUN  = "Q_sweep_controller_27.11.2026_17.18.45"
+RATED_RUN  = "Q_sweep_controller_28.11.2026_09.01.37"
 RATED_CASE = "pf_1p00"                  # pf 1, rated S, C = 1
 
 # --- Rating of the inverter --------------------------------------------

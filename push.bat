@@ -1,8 +1,10 @@
 @echo off
-cd /d E:\drift2trafo
-set /p msg=Commit message: 
-if "%msg%"=="" set msg=Update
-git add .
-git commit -m "%msg%"
+cd /d D:\drift2trafo
+
+git add -A
+git commit -m "Update %date% %time%"
 git push
+
+echo.
+echo Done.
 pause

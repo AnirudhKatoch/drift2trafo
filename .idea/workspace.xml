@@ -5,20 +5,48 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a074cb9-0148-4406-84cb-287383e75cf5" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/drift2trafo.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/drift2trafo.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Figures/Controller_check.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Figures/Controller_check.pdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/IEEE/Dataframe_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/IEEE/Dataframe_builder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/Simulation_S_rated_pf_1_LV.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IEEE/Figures/Simulation_S_rated_pf_1_LV.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/1_V_RMS_total_harmonics.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/1a_V_RMS_total_harmonics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/1b_V_RMS_total_fundamental.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/10_Hot_spot.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/11_Life.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/12_Reliability_B10.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/13_Heatmap_normalised.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/13_Heatmap_normalised.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/13_Reliability_B10_normalised.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/14_THD.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/1_V_RMS_total.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/1a_V_RMS_total_harmonics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/2_V_RMS_fundamental.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/3_V_RMS_harmonics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/4_V_peak.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/5_I_RMS_total.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/6_I_RMS_fundamental.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/7_I_RMS_harmonics.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/8_I_peak.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/IEEE/Figures/All_dataframe_plot/9_Losses.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/IEEE/Plotting.py" beforeDir="false" afterPath="$PROJECT_DIR$/IEEE/Plotting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Make_markdown.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/PLECS/model_inputs.m" beforeDir="false" afterPath="$PROJECT_DIR$/PLECS/model_inputs.m" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PLECS/three_phase_voltage_source_inverter_controller.plecs" beforeDir="false" afterPath="$PROJECT_DIR$/PLECS/three_phase_voltage_source_inverter_controller.plecs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/PLECS/three_phase_voltage_source_inverter_controller.plecs.autosave" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/check_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/check_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Spec Sheet/Transformer datasheet.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/capacitor_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/capacitor_lifetime.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/check_controller.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/check_online.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/inductor_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/inductor_lifetime.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/life_modelling_run_PQ_sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/life_modelling_run_PQ_sweep.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/life_modelling_run_Q_sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/life_modelling_run_Q_sweep.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/plecs_inputs_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/plecs_inputs_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/push.bat" beforeDir="false" afterPath="$PROJECT_DIR$/push.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/z/Apparent power check.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/Apparent power check.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/z/Sanity_Checks.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/Sanity_Checks.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/z/plecs_inputs.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/plecs_inputs.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/z/transformer_lifetime.py" beforeDir="false" afterPath="$PROJECT_DIR$/z/transformer_lifetime.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,6 +75,68 @@
     &quot;accountId&quot;: &quot;6b7ae47b-36f5-4aa5-91f1-722dcbe4cb8c&quot;
   }
 }</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.8327671052823853" />
+      <entry key="MS500" value="4.419302136685031" />
+      <entry key="S2" value="8.061136601699294" />
+      <entry key="S5" value="9.637634116617992" />
+      <entry key="S10" value="10.282524077352512" />
+      <entry key="S30" value="10.752224991253465" />
+      <entry key="S60" value="10.874998943884087" />
+      <entry key="M2" value="10.937220479668682" />
+      <entry key="M5" value="10.999318795623841" />
+      <entry key="M10" value="11.612595652715456" />
+      <entry key="M15" value="12.869158519141203" />
+      <entry key="M30" value="17.20568023202865" />
+      <entry key="H1" value="26.293187915473055" />
+      <entry key="H2" value="41.6906994294818" />
+      <entry key="H4" value="58.1109771508506" />
+      <entry key="D1" value="80.95685189885033" />
+      <entry key="W1" value="86.10029541937494" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.4874590839621505E-177" />
+      <entry key="S10" value="4.9874433169331874E-89" />
+      <entry key="S30" value="3.680944965693134E-30" />
+      <entry key="S60" value="1.9185788922254755E-15" />
+      <entry key="M2" value="4.3801585498991636E-8" />
+      <entry key="M5" value="0.0011391893926316191" />
+      <entry key="M10" value="0.03375212227855384" />
+      <entry key="M15" value="0.1044785076796976" />
+      <entry key="M30" value="0.32940666559169474" />
+      <entry key="H1" value="0.6474464319964742" />
+      <entry key="H2" value="1.0349841302562393" />
+      <entry key="H4" value="1.3984195045730017" />
+      <entry key="D1" value="1.8763633349538915" />
+      <entry key="W1" value="1.9816458127125178" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.8039425534466136" />
+      <entry key="MS500" value="4.401347793708094" />
+      <entry key="S2" value="8.046437365643605" />
+      <entry key="S5" value="9.629608193536473" />
+      <entry key="S10" value="10.278053294424462" />
+      <entry key="S30" value="10.750621672980767" />
+      <entry key="S60" value="10.874182386169833" />
+      <entry key="M2" value="10.936808457141149" />
+      <entry key="M5" value="11.000280928830652" />
+      <entry key="M10" value="11.646120407214262" />
+      <entry key="M15" value="12.973290260155332" />
+      <entry key="M30" value="17.534608711855146" />
+      <entry key="H1" value="26.94020916750782" />
+      <entry key="H2" value="42.72538515928764" />
+      <entry key="H4" value="59.509214626787916" />
+      <entry key="D1" value="82.83317857944897" />
+      <entry key="W1" value="88.0819358089801" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -55,40 +145,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.Apparent power check.executor": "Run",
-    "Python.Dataframe_builder.executor": "Run",
-    "Python.LCL_filter_design.executor": "Run",
-    "Python.Make_markdown.executor": "Run",
-    "Python.Plotting.executor": "Run",
-    "Python.capacitor_lifetime.executor": "Run",
-    "Python.check_controller.executor": "Run",
-    "Python.check_online.executor": "Run",
-    "Python.inductor_lifetime.executor": "Run",
-    "Python.life_modelling_run.executor": "Run",
-    "Python.life_modelling_run_PQ_sweep.executor": "Run",
-    "Python.life_modelling_run_Q_sweep.executor": "Run",
-    "Python.plecs_inputs.executor": "Run",
-    "Python.plecs_inputs_controller.executor": "Run",
-    "Python.run_plecs.executor": "Run",
-    "Python.run_plecs_controller.executor": "Run",
-    "Python.transformer_lifetime.executor": "Run",
-    "Python.trial.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "E:/drift2trafo",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.Apparent power check.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Dataframe_builder.executor&quot;: &quot;Run&quot;,
+    &quot;Python.LCL_filter_design.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Make_markdown.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Plotting.executor&quot;: &quot;Run&quot;,
+    &quot;Python.capacitor_lifetime.executor&quot;: &quot;Run&quot;,
+    &quot;Python.check_L1_harmonic_bands.executor&quot;: &quot;Run&quot;,
+    &quot;Python.check_controller.executor&quot;: &quot;Run&quot;,
+    &quot;Python.check_online.executor&quot;: &quot;Run&quot;,
+    &quot;Python.inductor_lifetime.executor&quot;: &quot;Run&quot;,
+    &quot;Python.lcl_reliability.executor&quot;: &quot;Run&quot;,
+    &quot;Python.life_modelling_run.executor&quot;: &quot;Run&quot;,
+    &quot;Python.life_modelling_run_PQ_sweep.executor&quot;: &quot;Run&quot;,
+    &quot;Python.life_modelling_run_Q_sweep.executor&quot;: &quot;Run&quot;,
+    &quot;Python.plecs_inputs.executor&quot;: &quot;Run&quot;,
+    &quot;Python.plecs_inputs_controller.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run_plecs.executor&quot;: &quot;Run&quot;,
+    &quot;Python.run_plecs_controller.executor&quot;: &quot;Run&quot;,
+    &quot;Python.transformer_lifetime.executor&quot;: &quot;Run&quot;,
+    &quot;Python.trial.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/drift2trafo&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-b3d66beaba9a-c6efb3732140-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.26199.168" />
+        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
       </set>
     </attachedChunks>
   </component>
@@ -99,7 +198,24 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795094074142</updated>
+      <workItem from="1796138022179" duration="15000" />
+      <workItem from="1796209818882" duration="6823000" />
+      <workItem from="1796231489550" duration="2671000" />
+      <workItem from="1796291146265" duration="8496000" />
+      <workItem from="1796384656262" duration="1407000" />
+      <workItem from="1796635712835" duration="308000" />
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/drift2trafo$Dataframe_builder.coverage" NAME="Dataframe_builder Coverage Results" MODIFIED="1796214793655" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/IEEE" />
+    <SUITE FILE_PATH="coverage/drift2trafo$Apparent_power_check.coverage" NAME="Apparent power check Coverage Results" MODIFIED="1796209913417" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/z" />
+    <SUITE FILE_PATH="coverage/drift2trafo$check_L1_harmonic_bands.coverage" NAME="check_L1_harmonic_bands Coverage Results" MODIFIED="1796316864461" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/IEEE" />
+    <SUITE FILE_PATH="coverage/drift2trafo$trial.coverage" NAME="trial Coverage Results" MODIFIED="1796319295421" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/drift2trafo$Plotting.coverage" NAME="Plotting Coverage Results" MODIFIED="1796318318407" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/IEEE" />
+    <SUITE FILE_PATH="coverage/drift2trafo$Make_markdown.coverage" NAME="Make_markdown Coverage Results" MODIFIED="1796397281437" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

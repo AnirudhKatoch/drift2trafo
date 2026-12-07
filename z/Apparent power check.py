@@ -41,8 +41,8 @@ import plecs_inputs as inp
 # 1. Inputs
 # =====================================================================
 
-DATAFRAME_DIR = r"E:\drift2trafo\Dataframes"
-FIGURE_DIR    = r"E:\drift2trafo\Figures"
+DATAFRAME_DIR = r"D:\drift2trafo\Dataframes"
+FIGURE_DIR    = r"D:\drift2trafo\Figures"
 RUN_FOLDER    = "Q_sweep_26.11.2026_12.00.21"     # <-- run to check
 
 F_GRID  = inp.INIT_INPUTS["fac"]                  # [Hz]

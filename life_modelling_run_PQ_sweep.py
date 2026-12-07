@@ -55,8 +55,8 @@ import inductor_lifetime as il
 # 1. Inputs
 # =====================================================================
 
-DATAFRAME_DIR = r"E:\drift2trafo\Dataframes"
-FIGURE_DIR    = r"E:\drift2trafo\Figures\PQ_Sweep"
+DATAFRAME_DIR = r"D:\drift2trafo\Dataframes"
+FIGURE_DIR    = r"D:\drift2trafo\Figures\PQ_Sweep"
 
 RUN_FOLDERS = [                          # <-- folder names in DATAFRAME_DIR (missing folders are skipped)
     "PQ_sweep_controller_27.11.2026_10.22.32",   # <-- S x pf sweep with the PQ controller, C = 1.0, 44 cases
