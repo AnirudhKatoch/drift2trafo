@@ -51,14 +51,13 @@ def LCL_filter_design_function(Vg_ll_RMS,
     current_ripple_limit : float
         Allowed inverter-side ripple as a fraction of the rated current [-]. Typical 0.2-0.3.
     ripple_base : str
-        "rms" or "peak": reference current for current_ripple_limit. Check which one
-        Han et al. use and set accordingly.
+        "rms" or "peak": reference current for current_ripple_limit.
     delta : float
         Maximum attenuation ratio |i_g(f_sw)| / |i_1(f_sw)| [-]. Typical 0.2.
     num_C_values : int
         Number of capacitor candidates between C_max/num_C_values and C_max.
     C_selection : str
-        "target": valid C closest to C_target_fraction * C_max (previous behaviour).
+        "target": valid C closest to C_target_fraction * C_max.
         "min"   : smallest valid C (least reactive power and capacitor cost; the usual
                   choice when the transformer already provides the grid-side inductance).
     C_target_fraction : float
@@ -178,7 +177,6 @@ def LCL_filter_design_function(Vg_ll_RMS,
 
     # ----------------------------------------#
     # Passive damping resistor (PD-3, series with C)
-    # Verify this expression against the PD-3 entry in Han et al.
     # ----------------------------------------#
     omega_r = 2 * np.pi * fr
     R3_min = (1 / (6 * np.pi)) * (L2_total * fsw / (L1 * fr)) * (1 / (C * omega_r))

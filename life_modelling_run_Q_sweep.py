@@ -64,7 +64,7 @@ BX       = f"B{il.B_PERCENT:g}"
 IND_REL  = "ind | {n} MC " + BX + f" group of {il.N_PER_GROUP} [years]"
 CAP_REL  = f"cap | MC {BX} bank of {cl.N_CANS} [years]"
 
-# The four components: phase-A current and voltage signals, the lifetime column, the
+# The three components: phase-A current and voltage signals, the lifetime column, the
 # voltage rating drawn in the peak-voltage figure (None = no rating line), and for the
 # reliability figure: the column and its y-axis label
 COMPONENTS = {
@@ -88,7 +88,7 @@ H_MAX_EL = 2000                          # highest order in the electrical quant
 COLOR_IND = "tab:blue"                   # inductive: Q absorbed (Q_mode = -1)
 COLOR_CAP = "tab:red"                    # capacitive: Q injected (Q_mode = +1)
 
-# The figures: (file key, figure title, rows). One row = four panels (one per component):
+# The figures: (file key, figure title, rows). One row = three panels (one per component):
 #   (column template, y-axis label, log y-axis[, dashed-line template[, draw the V_limit line
 #    [, label of the dashed lines]]])
 #   {life} = lifetime column, {comp} = component name, {rel} / {rel_label} =

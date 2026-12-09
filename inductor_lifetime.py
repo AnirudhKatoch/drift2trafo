@@ -28,7 +28,7 @@ Chain (one value per case, per inductor):
                        inductor and of the three in series, B10                            [Nov], [Mad]
 
 Run this file directly to evaluate RUN_FOLDER, or call evaluate_run(folder)
-from another file (life_modelling_run.py).
+from another file (life_modelling_run_*.py).
 
 Sources:
     [C96]       IEEE Std C57.96-2013, Guide for Loading Dry-Type Distribution and Power Transformers
@@ -77,14 +77,14 @@ SIGNALS       = {"L1": "iL1_a",         # current through L1, phase A
                  "L2": "iL2_a"}         # current through L2, phase A
 VOLTAGES      = {"L1": "VL1a",          # voltage across L1, phase A (turn-to-turn check)
                  "L2": "VL2a"}          # voltage across L2, phase A
-H_MAX         = 300                    # highest order evaluated (100 kHz at 50 Hz)
+H_MAX         = 300                    # highest order evaluated (15 kHz at 50 Hz)
 F_GRID        = 50.0                    # [Hz] the waveform file holds one grid period
 TIME_COLUMNS  = ("time", "Time", "t")   # used if present; otherwise uniform samples over 1/F_GRID
 
 # --- Rated point: the design point of the inductors --------------------
 # pf 1 at rated current (C = 1), with the spectrum PLECS gives there. Its losses define
 # the rated hot-spot rise (IEC 60076-6 9.4.2: the filter reactor is rated for a spectrum).
-# One fixed rated point for every run that life_modelling_run.py evaluates, so the
+# One fixed rated point for every run that life_modelling_run_*.py evaluates, so the
 # inductors are the same physical design in the Q sweep, the C sweep and later the P-Q sweep.
 RATED_RUN  = "Q_sweep_controller_28.11.2026_09.01.37"
 RATED_CASE = "pf_1p00"                  # pf 1, rated S, C = 1
@@ -639,7 +639,7 @@ def evaluate_run(run_folder=RUN_FOLDER, cases=CASES, verbose=True, save=True, ra
     designs = design_all()
     res, case_list, varying = load_run(run_folder, cases)
     ref_run = rated_run or RATED_RUN or run_folder
-    if ref_run not in _REF_CACHE:                       # life_modelling_run.py calls this once per run
+    if ref_run not in _REF_CACHE:                       # life_modelling_run_*.py calls this once per run
         _REF_CACHE[ref_run] = rated_reference(designs, ref_run)
     ref = _REF_CACHE[ref_run]
     if verbose:

@@ -63,7 +63,7 @@ import plecs_inputs_controller as inp      # only for the names of the model inp
 
 # --- PLECS results ----------------------------------------------------
 DATAFRAME_DIR = r"D:\drift2trafo\Dataframes"
-RUN_FOLDER    = "Q_sweep_21.11.2026_13.40.10"   # <-- used only when this file is run directly
+RUN_FOLDER    = "Q_sweep_21.11.2026_13.40.10"   # used only when this file is run directly
 CASES         = None                    # None = every case in the run; or a list of case names
 SIG_I         = "ic_a"                  # capacitor current, phase A (whole bank)
 SIG_V         = "VCa"                   # capacitor voltage, phase A

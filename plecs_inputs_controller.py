@@ -49,7 +49,7 @@ PORT             = 1080
 T_SPAN = 1                 # Simulation length (s); loop switched on at t_on, settled well before 1 s
 DT_OUT = 0.5e-6              # Output sample step (s), must divide one grid period evenly (40 000 points)
 
-# Check of the setpoint at the PCC (no correction in Python any more; the loop is in PLECS).
+# Check of the setpoint at the PCC (the loop is in PLECS).
 # A case is flagged if the error |S_PCC - S_set| (complex, relative to S_set) exceeds PCC_TOL.
 PCC_TOL = 5e-4               # Allowed setpoint error at the PCC (-), 5e-4 = 0.05 %
 
@@ -145,7 +145,7 @@ INIT_INPUTS = {
     "lag":              150.0,      # Phase lag HV -> LV (deg), Dyn5            [4]
     "i0":               0.01,       # No-load current (pu)                      [ASSUMED]
 
-    # --- Hysteresis controller (only used by the old demo Controller block) ---
+    # --- Hysteresis controller (used only by the demo Controller block) ---
     "hyst_band":        0.2,        # Hysteresis band as fraction of current amplitude
 }
 
